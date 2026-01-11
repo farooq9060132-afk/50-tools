@@ -1,0 +1,28 @@
+<?php
+// Include SEO elements
+include_once '../../../includes/seo/global-meta.php';
+include_once '../../../includes/seo/header-scripts.php';
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mortgage Calculator | Free Online Mortgage Payment Calculator</title>
+    <meta name="description" content="Free mortgage calculator to estimate monthly payments, amortization schedules, and total costs. Calculate principal, interest, taxes, insurance, and PMI.">
+    <link rel="stylesheet" href="../../../assets/css/style.css">
+    <link rel="stylesheet" href="../../../assets/css/responsive.css">
+</head>
+<body>
+    <?php include '../../../header.php'; ?>
+    
+    <div style="max-width: 1200px; margin: 0 auto; padding: 20px;">
+        <h1>Mortgage Calculator</h1>
+        <p>Calculate your monthly mortgage payment and see how different factors affect your loan.</p>
+        
+        <iframe src="calculator.php" width="100%" height="800px" frameborder="0"></iframe>
+    </div>
+    
+    <?php include '../../../footer.php'; ?>
+</body>
+</html>

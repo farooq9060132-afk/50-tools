@@ -1,0 +1,20 @@
+# Security.txt for Calculator Hub
+# Our security address
+
+Contact: mailto:security@90storezon.com
+Contact: https://90storezon.com/pages/contact.php
+Expires: 2026-12-31T23:59:59.000Z
+Preferred-Languages: en, ur
+Canonical: https://90storezon.com/.well-known/security.txt
+
+# Security Policy
+Policy: https://90storezon.com/pages/security-policy
+
+# Acknowledgments
+Acknowledgments: https://90storezon.com/pages/security-acknowledgments
+
+# Hiring
+Hiring: https://90storezon.com/pages/careers
+
+# Encryption key
+Encryption: https://90storezon.com/pgp-key.txt

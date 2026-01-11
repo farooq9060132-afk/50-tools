@@ -1,0 +1,57 @@
+# Robots.txt for Calculator Hub Website
+# Last updated: 2025-12-25
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /auth/process-signin.php
+Disallow: /auth/process-signup.php
+Disallow: /auth/forgot-password.php
+Disallow: /auth/logout.php
+Disallow: /auth/profile.php
+Disallow: /auth/settings.php
+Disallow: /includes/
+Disallow: /*.php$
+Allow: /calculators/*.php$
+Allow: /pages/*.php$
+
+# Allow crawling of assets
+Allow: /assets/css/
+Allow: /assets/js/
+Allow: /assets/icons/
+
+# Block access to sensitive files
+Disallow: /.htaccess
+Disallow: /.env
+Disallow: /config.php
+Disallow: /*.sql$
+Disallow: /*.log$
+
+# Sitemap Location
+Sitemap: https://90storezon.com/sitemaps/sitemap-index.xml
+Sitemap: https://90storezon.com/sitemaps/sitemap.xml
+Sitemap: https://90storezon.com/sitemaps/sitemap-calculators.xml
+Sitemap: https://90storezon.com/sitemaps/sitemap-pages.xml
+
+# Crawl-delay for different bots
+User-agent: Googlebot
+Crawl-delay: 0
+
+User-agent: Bingbot
+Crawl-delay: 1
+
+User-agent: Slurp
+Crawl-delay: 1
+
+# Block bad bots
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /

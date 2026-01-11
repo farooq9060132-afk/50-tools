@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Select Country - Calculator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .country-card {
+            background: #f8f9fa;
+            border: 1px solid #e9ecef;
+            border-radius: 10px;
+            padding: 20px 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .country-card:hover {
+            background: #e9ecef;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .country-flag {
+            font-size: 32px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .country-name {
+            font-weight: 600;
+            font-size: 14px;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            .countries-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            h1 {
+                font-size: 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .countries-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Select Your Country</h1>
+        <p class="subtitle">Choose your country to access the calculator with local settings</p>
+        
+        <div class="countries-grid">
+            <div class="country-card" onclick="redirectToCountry('usa')">
+                <span class="country-flag">🇺🇸</span>
+                <div class="country-name">United States</div>
+            </div>
+            <div class="country-card" onclick="redirectToCountry('uk')">
+                <span class="country-flag">🇬🇧</span>
+                <div class="country-name">United Kingdom</div>
+            </div>
+            <div class="country-card" onclick="redirectToCountry('canada')">
+                <span class="country-flag">🇨🇦</span>
+                <div class="country-name">Canada</div>
+            </div>
+            <div class="country-card" onclick="redirectToCountry('australia')">
+                <span class="country-flag">🇦🇺</span>
+                <div class="country-name">Australia</div>
+            </div>
+            <div class="country-card" onclick="redirectToCountry('india')">
+                <span class="country-flag">🇮🇳</span>
+                <div class="country-name">India</div>
+            </div>
+            <div class="country-card" onclick="redirectToCountry('pakistan')">
+                <span class="country-flag">🇵🇰</span>
+                <div class="country-name">Pakistan</div>
+            </div>
+            <div class="country-card" onclick="redirectToCountry('uae')">
+                <span class="country-flag">🇦🇪</span>
+                <div class="country-name">UAE</div>
+            </div>
+            <div class="country-card" onclick="redirectToCountry('bangladesh')">
+                <span class="country-flag">🇧🇩</span>
+                <div class="country-name">Bangladesh</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function redirectToCountry(country) {
+            // Get the current URL path to determine which calculator we're in
+            const path = window.location.pathname;
+            const pathParts = path.split('/');
+            
+            // Find the calculator directory name (the one before 'index.html' or at the end)
+            let calculatorDir = '';
+            
+            // Look for the calculator directory in the path
+            for (let i = pathParts.length - 1; i >= 0; i--) {
+                if (pathParts[i] && pathParts[i].includes('-calculator')) {
+                    calculatorDir = pathParts[i];
+                    break;
+                }
+            }
+            
+            // If we couldn't find it from the URL, try to get it from the page context
+            if (!calculatorDir) {
+                // This would need to be set by the server or determined differently
+                // For now, we'll use a fallback approach
+                calculatorDir = getCalculatorNameFromUrl();
+            }
+            
+            // Redirect to the country-specific calculator page
+            if (calculatorDir) {
+                window.location.href = `./${country}/${country}.php`;
+            } else {
+                console.error('Could not determine calculator directory');
+            }
+        }
+        
+        function getCalculatorNameFromUrl() {
+            // Extract calculator name from URL
+            const path = window.location.pathname;
+            const pathSegments = path.split('/');
+            
+            // Look for the segment containing '-calculator'
+            for (let i = 0; i < pathSegments.length; i++) {
+                if (pathSegments[i].includes('-calculator')) {
+                    return pathSegments[i];
+                }
+            }
+            
+            return null;
+        }
+    </script>
+</body>
+</html>

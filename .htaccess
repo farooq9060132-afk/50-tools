@@ -1,0 +1,250 @@
+# Apache Configuration for Calculator Tools Website
+# Enable rewrite engine
+RewriteEngine On
+
+# Force HTTPS
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Remove www from URL
+RewriteCond %{HTTP_HOST} ^www\.(.*)$ [NC]
+RewriteRule ^(.*)$ https://%1/$1 [R=301,L]
+
+# URL Rewriting Rules
+# Country-specific calculator routes
+RewriteRule ^uk/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/uk/uk.php [L,QSA]
+RewriteRule ^us/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/usa/usa.php [L,QSA]
+RewriteRule ^pk/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/pakistan/pakistan.php [L,QSA]
+RewriteRule ^in/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/india/india.php [L,QSA]
+RewriteRule ^ca/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/canada/canada.php [L,QSA]
+RewriteRule ^ae/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/uae/uae.php [L,QSA]
+RewriteRule ^bd/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/bangladesh/bangladesh.php [L,QSA]
+RewriteRule ^au/loan-calculator/?$ calculators/finance/01-loan-emi-calculator/australia/australia.php [L,QSA]
+
+# Country-specific mortgage calculator routes
+RewriteRule ^uk/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/uk/uk.php [L,QSA]
+RewriteRule ^us/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/usa/usa.php [L,QSA]
+RewriteRule ^pk/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/pakistan/pakistan.php [L,QSA]
+RewriteRule ^in/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/india/india.php [L,QSA]
+RewriteRule ^ca/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/canada/canada.php [L,QSA]
+RewriteRule ^ae/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/uae/uae.php [L,QSA]
+RewriteRule ^za/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/south_africa/south_africa.php [L,QSA]
+RewriteRule ^sg/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/singapore/singapore.php [L,QSA]
+RewriteRule ^au/mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/australia/australia.php [L,QSA]
+
+# Global calculator routes
+RewriteRule ^age-calculator/?$ calculators/education/22-age-calculator/calculator.php [L,QSA]
+RewriteRule ^bmi-calculator/?$ calculators/health-fitness/02-bmi-calculator/ [L,QSA]
+RewriteRule ^gpa-calculator/?$ calculators/education/20-gpa-calculator/calculator.php [L,QSA]
+RewriteRule ^percentage-calculator/?$ calculators/education/21-percentage-calculator/calculator.php [L,QSA]
+RewriteRule ^currency-converter/?$ calculators/finance/03-currency-converter/calculator.php [L,QSA]
+RewriteRule ^unit-converter/?$ calculators/converters/23-unit-converter/calculator.php [L,QSA]
+RewriteRule ^time-zone-converter/?$ calculators/converters/30-time-zone-converter/calculator.php [L,QSA]
+RewriteRule ^loan-calculator/?$ calculators/finance/01-loan-emi-calculator/calculator.php [L,QSA]
+RewriteRule ^mortgage-calculator/?$ calculators/finance/04-mortgage-calculator/ [L,QSA]
+RewriteRule ^compound-interest-calculator/?$ calculators/finance/05-compound-interest-calculator/ [L,QSA]
+RewriteRule ^tax-calculator/?$ calculators/finance/09-tax-calculator/ [L,QSA]
+RewriteRule ^investment-calculator/?$ calculators/finance/11-investment-calculator/ [L,QSA]
+RewriteRule ^salary-calculator/?$ calculators/finance/12-salary-calculator/ [L,QSA]
+RewriteRule ^data-storage-calculator/?$ calculators/converters/31-data-storage-calculator/calculator.php [L,QSA]
+RewriteRule ^fuel-cost-calculator/?$ calculators/converters/36-fuel-cost-calculator/calculator.php [L,QSA]
+RewriteRule ^grade-calculator/?$ calculators/education/25-grade-calculator/ [L,QSA]
+RewriteRule ^calorie-calculator/?$ calculators/health-fitness/06-calorie-calculator/ [L,QSA]
+RewriteRule ^body-fat-calculator/?$ calculators/health-fitness/14-body-fat-calculator/ [L,QSA]
+RewriteRule ^pregnancy-calculator/?$ calculators/health-fitness/15-pregnancy-calculator/ [L,QSA]
+RewriteRule ^water-intake-calculator/?$ calculators/health-fitness/16-water-intake-calculator/ [L,QSA]
+RewriteRule ^macro-calculator/?$ calculators/health-fitness/17-macro-calculator/ [L,QSA]
+RewriteRule ^heart-rate-calculator/?$ calculators/health-fitness/18-heart-rate-calculator/ [L,QSA]
+RewriteRule ^medication-calculator/?$ calculators/health-fitness/19-medication-calculator/ [L,QSA]
+RewriteRule ^tip-calculator/?$ calculators/lifestyle/34-tip-calculator/ [L,QSA]
+RewriteRule ^discount-calculator/?$ calculators/lifestyle/35-discount-calculator/ [L,QSA]
+RewriteRule ^age-difference-calculator/?$ calculators/lifestyle/38-age-difference-calculator/ [L,QSA]
+RewriteRule ^carbon-footprint-calculator/?$ calculators/lifestyle/49-carbon-footprint-calculator/ [L,QSA]
+RewriteRule ^youtube-earnings-calculator/?$ calculators/lifestyle/50-youtube-earnings-calculator/ [L,QSA]
+RewriteRule ^scientific-calculator/?$ calculators/math-science/24-scientific-calculator/ [L,QSA]
+RewriteRule ^api-calculator/?$ calculators/math-science/33-api-calculator/calculator.php [L,QSA]
+RewriteRule ^website-load-time-calculator/?$ calculators/time-date/32-website-load-time-calculator/calculator.php [L,QSA]
+RewriteRule ^time-duration-calculator/?$ calculators/time-date/37-time-duration-calculator/calculator.php [L,QSA]
+RewriteRule ^date-calculator/?$ calculators/time-date/39-date-calculator/calculator.php [L,QSA]
+RewriteRule ^retirement-planner/?$ calculators/finance/10-retirement-planner/calculator.php [L,QSA]
+RewriteRule ^budget-planner/?$ calculators/finance/13-budget-planner/calculator.php [L,QSA]
+RewriteRule ^study-planner/?$ calculators/education/26-study-planner/calculator.php [L,QSA]
+
+# Additional calculators
+RewriteRule ^password-generator/?$ calculators/programming-tools/07-password-generator/calculator.php [L,QSA]
+RewriteRule ^password-strength-checker/?$ calculators/programming-tools/27-password-strength-checker/calculator.php [L,QSA]
+RewriteRule ^json-formatter/?$ calculators/programming-tools/41-json-formatter/calculator.php [L,QSA]
+RewriteRule ^regex-tester/?$ calculators/programming-tools/42-regex-tester/calculator.php [L,QSA]
+RewriteRule ^code-beautifier/?$ calculators/programming-tools/43-code-beautifier/calculator.php [L,QSA]
+RewriteRule ^md5-generator/?$ calculators/programming-tools/44-md5-generator/calculator.php [L,QSA]
+RewriteRule ^url-encoder/?$ calculators/programming-tools/45-url-encoder/calculator.php [L,QSA]
+RewriteRule ^character-counter/?$ calculators/programming-tools/46-character-counter/calculator.php [L,QSA]
+RewriteRule ^csv-to-json-converter/?$ calculators/programming-tools/48-csv-to-json-converter/calculator.php [L,QSA]
+RewriteRule ^qr-code-generator/?$ calculators/utilities/08-qr-code-generator/calculator.php [L,QSA]
+RewriteRule ^file-size-converter/?$ calculators/utilities/28-file-size-converter/calculator.php [L,QSA]
+RewriteRule ^color-code-converter/?$ calculators/utilities/29-color-code-converter/calculator.php [L,QSA]
+RewriteRule ^lorem-ipsum-generator/?$ calculators/utilities/47-lorem-ipsum-generator/calculator.php [L,QSA]
+RewriteRule ^base64-converter/?$ calculators/lifestyle/40-base64-converter/calculator.php [L,QSA]
+
+# Missing finance calculators
+RewriteRule ^compound-interest-calculator/?$ calculators/finance/05-compound-interest-calculator/ [L,QSA]
+RewriteRule ^tax-calculator/?$ calculators/finance/09-tax-calculator/ [L,QSA]
+RewriteRule ^retirement-planner/?$ calculators/finance/10-retirement-planner/calculator.php [L,QSA]
+RewriteRule ^investment-calculator/?$ calculators/finance/11-investment-calculator/ [L,QSA]
+RewriteRule ^salary-calculator/?$ calculators/finance/12-salary-calculator/ [L,QSA]
+RewriteRule ^budget-planner/?$ calculators/finance/13-budget-planner/calculator.php [L,QSA]
+
+# Missing health fitness calculators
+RewriteRule ^calorie-calculator/?$ calculators/health-fitness/06-calorie-calculator/ [L,QSA]
+RewriteRule ^body-fat-calculator/?$ calculators/health-fitness/14-body-fat-calculator/ [L,QSA]
+RewriteRule ^pregnancy-calculator/?$ calculators/health-fitness/15-pregnancy-calculator/ [L,QSA]
+RewriteRule ^water-intake-calculator/?$ calculators/health-fitness/16-water-intake-calculator/ [L,QSA]
+RewriteRule ^macro-calculator/?$ calculators/health-fitness/17-macro-calculator/ [L,QSA]
+RewriteRule ^heart-rate-calculator/?$ calculators/health-fitness/18-heart-rate-calculator/ [L,QSA]
+RewriteRule ^medication-calculator/?$ calculators/health-fitness/19-medication-calculator/ [L,QSA]
+
+# Missing education calculators
+RewriteRule ^gpa-calculator/?$ calculators/education/20-gpa-calculator/calculator.php [L,QSA]
+RewriteRule ^percentage-calculator/?$ calculators/education/21-percentage-calculator/calculator.php [L,QSA]
+RewriteRule ^age-calculator/?$ calculators/education/22-age-calculator/calculator.php [L,QSA]
+RewriteRule ^grade-calculator/?$ calculators/education/25-grade-calculator/ [L,QSA]
+RewriteRule ^study-planner/?$ calculators/education/26-study-planner/calculator.php [L,QSA]
+
+# Missing programming tools calculators
+RewriteRule ^scientific-calculator/?$ calculators/math-science/24-scientific-calculator/ [L,QSA]
+
+# Missing utility calculators
+RewriteRule ^api-calculator/?$ calculators/math-science/33-api-calculator/calculator.php [L,QSA]
+
+# Missing time-date calculators
+RewriteRule ^website-load-time-calculator/?$ calculators/time-date/32-website-load-time-calculator/calculator.php [L,QSA]
+RewriteRule ^time-duration-calculator/?$ calculators/time-date/37-time-duration-calculator/calculator.php [L,QSA]
+RewriteRule ^date-calculator/?$ calculators/time-date/39-date-calculator/calculator.php [L,QSA]
+
+# Missing converter calculators
+RewriteRule ^data-storage-calculator/?$ calculators/converters/31-data-storage-calculator/calculator.php [L,QSA]
+RewriteRule ^fuel-cost-calculator/?$ calculators/converters/36-fuel-cost-calculator/calculator.php [L,QSA]
+
+# Missing lifestyle calculators
+RewriteRule ^tip-calculator/?$ calculators/lifestyle/34-tip-calculator/ [L,QSA]
+RewriteRule ^discount-calculator/?$ calculators/lifestyle/35-discount-calculator/ [L,QSA]
+RewriteRule ^age-difference-calculator/?$ calculators/lifestyle/38-age-difference-calculator/ [L,QSA]
+RewriteRule ^carbon-footprint-calculator/?$ calculators/lifestyle/49-carbon-footprint-calculator/ [L,QSA]
+RewriteRule ^youtube-earnings-calculator/?$ calculators/lifestyle/50-youtube-earnings-calculator/ [L,QSA]
+
+# Category pages
+RewriteRule ^category/([a-zA-Z0-9-]+)/?$ calculators/$1/index.php [L,QSA]
+
+# Page routing
+RewriteRule ^page/([a-zA-Z0-9-]+)/?$ pages/$1.php [L,QSA]
+
+# Admin routing
+RewriteRule ^admin/?$ admin/index.php [L,QSA]
+RewriteRule ^admin/([a-zA-Z0-9-]+)/?$ admin/$1.php [L,QSA]
+
+# Authentication routing
+RewriteRule ^auth/([a-zA-Z0-9-]+)/?$ auth/$1.php [L,QSA]
+
+# Remove .php extension for clean URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^\.]+)$ $1.php [NC,L]
+
+# Fallback to index.php for any unrecognized paths
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.+)$ index.php?url=$1 [QSA,L]
+
+# Custom Error Pages
+ErrorDocument 404 /404.php
+ErrorDocument 403 /403.php
+ErrorDocument 500 /500.php
+
+# Prevent Directory Listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "(^#.*#|\.(bak|config|sql|fla|psd|ini|log|sh|inc|swp|dist)|~)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Protect .htaccess
+<Files .htaccess>
+    Order allow,deny
+    Deny from all
+</Files>
+
+# Performance and Compression
+<IfModule mod_deflate.c>
+    # Compress HTML, CSS, JavaScript, Text, XML and fonts
+    AddOutputFilterByType DEFLATE application/javascript
+    AddOutputFilterByType DEFLATE application/rss+xml
+    AddOutputFilterByType DEFLATE application/vnd.ms-fontobject
+    AddOutputFilterByType DEFLATE application/x-font
+    AddOutputFilterByType DEFLATE application/x-font-opentype
+    AddOutputFilterByType DEFLATE application/x-font-otf
+    AddOutputFilterByType DEFLATE application/x-font-truetype
+    AddOutputFilterByType DEFLATE application/x-font-ttf
+    AddOutputFilterByType DEFLATE application/x-javascript
+    AddOutputFilterByType DEFLATE application/xhtml+xml
+    AddOutputFilterByType DEFLATE application/xml
+    AddOutputFilterByType DEFLATE font/opentype
+    AddOutputFilterByType DEFLATE font/otf
+    AddOutputFilterByType DEFLATE font/ttf
+    AddOutputFilterByType DEFLATE image/svg+xml
+    AddOutputFilterByType DEFLATE text/css
+    AddOutputFilterByType DEFLATE text/html
+    AddOutputFilterByType DEFLATE text/javascript
+    AddOutputFilterByType DEFLATE text/plain
+    AddOutputFilterByType DEFLATE text/xml
+</IfModule>
+
+# Browser Caching
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType text/javascript "access plus 1 month"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType application/json "access plus 0 seconds"
+</IfModule>
+
+# Security Headers
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options nosniff
+    Header always set X-Frame-Options DENY
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.google-analytics.com https://www.googletagmanager.com https://www.google.com https://apis.google.com https://cdnjs.cloudflare.com https://fonts.googleapis.com https://fonts.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: https:; font-src 'self' https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com;"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# UTF-8 Encoding
+AddDefaultCharset UTF-8
+
+# Prevent Image Hotlinking
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^https://(www\.)?[^/]+ [NC]
+RewriteRule \.(jpg|jpeg|png|gif|svg)$ - [NC,F,L]
+
+# PHP Settings
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+php_value memory_limit 256M
+php_value max_execution_time 60
+
+# Set Timezone
+php_value date.timezone "UTC"
+
+# Block access to sensitive directories
+<FilesMatch "^(config|includes|vendor|data)/">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

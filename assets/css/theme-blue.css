@@ -1,0 +1,254 @@
+/* Blue Theme CSS */
+
+:root {
+    --primary-color: #0052FF;
+    --primary-dark: #0041cc;
+    --primary-light: #e6f0ff;
+    --secondary-color: #6c757d;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --warning-color: #ffc107;
+    --info-color: #17a2b8;
+    
+    --bg-color: #ffffff;
+    --text-color: #000000;
+    --border-color: #e0e0e0;
+    --card-bg: #ffffff;
+    --header-bg: #ffffff;
+    --footer-bg: #ffffff;
+}
+
+/* Blue theme specific styles */
+body.blue-theme {
+    --primary-color: #0052FF;
+    --primary-dark: #0041cc;
+    --primary-light: #e6f0ff;
+}
+
+/* Header with blue theme */
+.blue-theme .site-header {
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--primary-light);
+}
+
+.blue-theme .nav-link {
+    color: var(--text-color);
+}
+
+.blue-theme .nav-link:hover {
+    color: var(--primary-color);
+}
+
+.blue-theme .nav-link:hover::after {
+    background: var(--primary-color);
+}
+
+/* Buttons with blue theme */
+.blue-theme .btn {
+    background: var(--primary-color);
+    color: white;
+}
+
+.blue-theme .btn:hover {
+    background: var(--primary-dark);
+}
+
+.blue-theme .btn-secondary {
+    background: var(--primary-light);
+    color: var(--primary-color);
+    border: 1px solid var(--primary-light);
+}
+
+.blue-theme .btn-secondary:hover {
+    background: #d1e7ff;
+}
+
+/* Calculator section with blue theme */
+.blue-theme .calculator-section {
+    background: var(--card-bg);
+    border: 1px solid var(--primary-light);
+}
+
+.blue-theme .calculator-display {
+    background: var(--primary-light);
+    border: 1px solid var(--primary-light);
+    color: var(--text-color);
+}
+
+.blue-theme .calc-btn {
+    background: var(--bg-color);
+    border: 1px solid var(--primary-light);
+    color: var(--text-color);
+}
+
+.blue-theme .calc-btn:hover {
+    background: var(--primary-light);
+}
+
+.blue-theme .calc-btn.operator {
+    background: var(--primary-color);
+    color: white;
+    border: none;
+}
+
+.blue-theme .calc-btn.operator:hover {
+    background: var(--primary-dark);
+}
+
+.blue-theme .calc-btn.equals {
+    background: var(--success-color);
+    color: white;
+    border: none;
+}
+
+.blue-theme .calc-btn.equals:hover {
+    background: #218838;
+}
+
+/* Category sections with blue theme */
+.blue-theme .category {
+    background: var(--card-bg);
+    border: 1px solid var(--primary-light);
+}
+
+.blue-theme .category h3 {
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.blue-theme .calculator-list a {
+    color: var(--text-color);
+    border-bottom: 1px solid var(--primary-light);
+}
+
+.blue-theme .calculator-list a:hover {
+    color: var(--primary-color);
+    border-bottom-color: var(--primary-color);
+}
+
+/* Footer with blue theme */
+.blue-theme .site-footer {
+    background: var(--footer-bg);
+    border-top: 1px solid var(--primary-light);
+}
+
+.blue-theme .footer-links a:hover {
+    color: var(--primary-color);
+}
+
+/* Form elements with blue theme */
+.blue-theme .search-bar {
+    border: 2px solid var(--primary-light);
+}
+
+.blue-theme .search-bar:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0,82,255,0.1);
+}
+
+/* Mobile menu with blue theme */
+.blue-theme .mobile-menu {
+    background: var(--bg-color);
+}
+
+.blue-theme .mobile-nav-link {
+    color: var(--text-color);
+    border-bottom: 1px solid var(--primary-light);
+}
+
+.blue-theme .mobile-nav-link:hover {
+    color: var(--primary-color);
+}
+
+/* Theme toggle button */
+.theme-toggle {
+    background: var(--primary-light);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    color: var(--primary-color);
+    font-size: 18px;
+    transition: all 0.3s ease;
+}
+
+.theme-toggle:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+/* Responsive styles for blue theme */
+@media (max-width: 1023px) {
+    .blue-theme .mobile-menu-toggle:hover {
+        background: var(--primary-light);
+    }
+    
+    .blue-theme .hamburger-line {
+        background: var(--text-color);
+    }
+}
+
+@media (max-width: 767px) {
+    .blue-theme .calculator-display {
+        font-size: 20px;
+    }
+    
+    .blue-theme .calc-btn {
+        padding: 12px;
+    }
+}
+
+/* Animations for blue theme */
+.blue-theme .calculator-section:hover,
+.blue-theme .category:hover {
+    box-shadow: 0 8px 30px rgba(0,82,255,0.15);
+}
+
+.blue-theme .btn:hover,
+.blue-theme .nav-link:hover,
+.blue-theme .calculator-list a:hover {
+    transition: all 0.3s ease;
+}
+
+/* Blue theme specific utility classes */
+.bg-primary-blue {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+.text-primary-blue {
+    color: var(--primary-color) !important;
+}
+
+.border-primary-blue {
+    border-color: var(--primary-color) !important;
+}
+
+.btn-blue {
+    background-color: var(--primary-color);
+    border-color: var(--primary-color);
+    color: white;
+}
+
+.btn-blue:hover {
+    background-color: var(--primary-dark);
+    border-color: var(--primary-dark);
+}
+
+/* Blue theme cards */
+.card-blue {
+    background-color: var(--card-bg);
+    border: 1px solid var(--primary-light);
+    border-left: 4px solid var(--primary-color);
+}
+
+/* Blue theme alerts */
+.alert-blue {
+    background-color: var(--primary-light);
+    border-left: 4px solid var(--primary-color);
+    color: var(--text-color);
+}
